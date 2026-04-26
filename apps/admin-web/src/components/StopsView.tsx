@@ -154,7 +154,7 @@ export const StopsView: React.FC = () => {
                 {paginatedStops.length === 0 ? (
                   <tr><td colSpan={5} style={{ textAlign: 'center', padding: '30px', color: 'var(--text-muted)' }}>No hay paradas para esta ruta.</td></tr>
                 ) : (
-                  paginatedStops.map((stop, index) => {
+                  paginatedStops.map((stop) => {
                     const globalIndex = filteredStops.indexOf(stop);
                     return (
                       <tr key={stop.id}>

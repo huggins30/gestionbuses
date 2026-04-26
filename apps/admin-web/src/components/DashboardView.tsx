@@ -449,8 +449,8 @@ export const DashboardView: React.FC = () => {
                </div>
 
                {(() => {
-                 let primaryLog = null;
-                 let prevLog = null;
+                let primaryLog: any = null;
+                let prevLog: any = null;
 
                  if (selectedModalData.type === 'log') {
                    primaryLog = selectedModalData.data;

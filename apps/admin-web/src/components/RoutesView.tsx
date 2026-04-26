@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../../../../packages/shared/supabase';
-import { Route as RouteIcon, Plus, Trash2, Edit2, Loader2, Save, X, Clock, Search, AlertTriangle } from 'lucide-react';
+import { Route as RouteIcon, Plus, Trash2, Edit2, Loader2, Save, X, Clock, Search } from 'lucide-react';
 import type { Route } from '../../../../packages/shared/types';
 
 const ROUTES_PER_PAGE = 10;

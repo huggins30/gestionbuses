@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../../../../packages/shared/supabase';
-import { Clock, Plus, Trash2, Edit2, Loader2, Save, X, Bus, Route as RouteIcon, User, CheckCircle, XCircle } from 'lucide-react';
+import { Clock, Plus, Trash2, Loader2, Save, X, Bus, CheckCircle } from 'lucide-react';
 import type { Schedule, Unit, Route, Profile } from '../../../../packages/shared/types';
 
 export const SchedulesView: React.FC = () => {

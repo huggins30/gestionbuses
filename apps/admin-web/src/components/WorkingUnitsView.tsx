@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../../../../packages/shared/supabase';
-import { Bus, Loader2, X, Activity, Play, ChevronLeft, ChevronRight, Search, ShieldAlert, CheckCircle2 } from 'lucide-react';
+import { Bus, Loader2, X, Activity, ChevronLeft, ChevronRight, Search, ShieldAlert, CheckCircle2 } from 'lucide-react';
 import type { Unit } from '../../../../packages/shared/types';
 
 export const WorkingUnitsView: React.FC = () => {

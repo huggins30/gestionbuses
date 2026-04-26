@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../../../../packages/shared/supabase';
-import { getLocalDayStart, getLocalDayEnd, getTodayLocal } from '../../../../packages/shared/dateUtils';
+import { getLocalDayStart } from '../../../../packages/shared/dateUtils';
 import { CalendarDays, Filter, Loader2, Bus, Route, Trash2, RefreshCw } from 'lucide-react';
 import type { Schedule } from '../../../../packages/shared/types';
 import { syncPizarraFromFrontend } from '../lib/syncPizarra';

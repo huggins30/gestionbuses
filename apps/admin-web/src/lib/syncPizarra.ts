@@ -1,11 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { supabase as newSupabase } from '../../../../packages/shared/supabase';
 
-// Helper to calculate diff in days without date-fns
-const differenceInDays = (date1: Date, date2: Date) => {
-  const diffTime = Math.abs(date1.getTime() - date2.getTime());
-  return Math.floor(diffTime / (1000 * 60 * 60 * 24));
-};
 
 export const syncPizarraFromFrontend = async (numerosPorDia: number[] = [23, 43, 43, 43, 43, 43, 48]) => {
   try {

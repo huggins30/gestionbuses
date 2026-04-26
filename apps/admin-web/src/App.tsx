@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '../../../packages/shared/supabase';
-import { Users, Bus, Route, Clock, Shield, LogOut, PieChart, MapPin, Bell, Calendar, CalendarDays } from 'lucide-react';
+import { Users, Bus, Route, Shield, LogOut, PieChart, MapPin, Bell, Calendar, CalendarDays } from 'lucide-react';
 import { LoginPage } from '../../../packages/ui/Auth';
 import { UnitsView } from './components/UnitsView';
 import { StaffView } from './components/StaffView';
