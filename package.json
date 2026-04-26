@@ -1,0 +1,31 @@
+{
+  "name": "control-unidades-its",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:admin": "npm run dev -w apps/admin-web",
+    "dev:controller": "npm run dev -w apps/controller-app",
+    "dev:driver": "npm run dev -w apps/driver-app",
+    "dev:director": "npm run dev -w apps/director-app",
+    "build": "npm run build -ws",
+    "lint": "npm run lint -ws"
+  },
+  "dependencies": {
+    "date-fns": "^4.1.0",
+    "dotenv": "^17.3.1",
+    "html5-qrcode": "^2.3.8",
+    "supabase": "latest"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.101.1",
+    "@types/leaflet": "^1.9.21",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.7.0",
+    "qrcode.react": "^4.2.0",
+    "react-leaflet": "^5.0.0"
+  }
+}

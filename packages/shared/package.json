@@ -1,0 +1,11 @@
+{
+  "name": "@control-unidades/shared",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "module": "index.ts",
+  "types": "types.ts",
+  "private": true,
+  "dependencies": {
+    "@supabase/supabase-js": "latest"
+  }
+}

@@ -1,0 +1,12 @@
+/* CSS Limpio para que prevalezca el sistema de diseño de /packages/ui */
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
