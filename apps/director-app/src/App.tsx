@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, Tooltip } from 'react-leaflet';
 import { supabase } from '../../../packages/shared/supabase';
 import { getLocalDayStart } from '../../../packages/shared/dateUtils';
-import { Bell, Map as MapIcon, Activity, AlertCircle, LogOut, Loader2, ShieldAlert, X, User, Filter, Route, Clock, MapPin, Bus } from 'lucide-react';
+import { Bell, Map as MapIcon, Activity, AlertCircle, LogOut, Loader2, ShieldAlert, X, User, Route, Clock, MapPin, Bus } from 'lucide-react';
 import { LoginPage } from '../../../packages/ui/Auth';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -555,8 +555,8 @@ function App() {
                </div>
 
                {(() => {
-                 let primaryLog = null;
-                 let prevLog = null;
+                 let primaryLog: any = null;
+                 let prevLog: any = null;
 
                  if (selectedModalData.type === 'log') {
                    primaryLog = selectedModalData.data;
