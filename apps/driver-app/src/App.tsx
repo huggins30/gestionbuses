@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '../../../packages/shared/supabase';
 import { getLocalDayStart, getLocalDayEnd } from '../../../packages/shared/dateUtils';
-import { Bus, Check, LogOut, Loader2, QrCode } from 'lucide-react';
+import { Bus, Check, LogOut, Loader2 } from 'lucide-react';
 import { QRCodeCanvas } from 'qrcode.react';
 import { LoginPage } from '../../../packages/ui/Auth';
 import '../../../packages/ui/index.css';

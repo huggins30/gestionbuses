@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Html5QrcodeScanner } from 'html5-qrcode';
 import { supabase } from '../../../packages/shared/supabase';
 import { toLocalISO } from '../../../packages/shared/dateUtils';
-import { QrCode, CheckCircle, AlertTriangle, MapPin, Loader2, XCircle } from 'lucide-react';
+import { CheckCircle, AlertTriangle, MapPin, Loader2, XCircle } from 'lucide-react';
 import { LoginPage } from '../../../packages/ui/Auth';
 import '../../../packages/ui/index.css';
 import './App.css';
@@ -76,9 +76,9 @@ function App() {
     scanner.render((result) => {
       processScan(result);
       scanner.clear(); // Pausar tras escanear
-    }, (error) => {});
+    }, () => {});
 
-    return () => { scanner.clear().catch(e => {}); };
+    return () => { scanner.clear().catch(() => {}); };
   }, [session, selectedCheckpoint]);
 
   const processScan = async (scannedCode: string) => {
@@ -87,7 +87,7 @@ function App() {
 
     try {
       // 1. Buscar la unidad por su QR
-      const { data: unit, error: unitErr } = await supabase
+      const { data: unit } = await supabase
         .from('units')
         .select('id, internal_number')
         .eq('qr_code', scannedCode)
