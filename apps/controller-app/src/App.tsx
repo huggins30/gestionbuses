@@ -128,23 +128,36 @@ function App() {
       }
 
       // ═══════════════════════════════════════════════════════════
-      // 3. VALIDACIÓN DE ORDEN DE ITINERARIO (dispatch_order)
-      // Verificar que las unidades con dispatch_order menor ya hayan
-      // pasado por este checkpoint antes de que esta unidad lo haga.
+      // 3. DETERMINAR TIEMPO DE INICIO (ESTABLECER ORDEN DINÁMICO)
+      // ═══════════════════════════════════════════════════════════
+      let actualStartTime = new Date(schedule.start_time);
+      const now = new Date();
+
+      if (selectedCheckpoint.order === 1) {
+        actualStartTime = now;
+      } else if (schedule.status === 'pending') {
+        // Si escanea un punto intermedio "saltándose" el origen
+        actualStartTime = new Date(now.getTime() - (selectedCheckpoint.minutes_from_start * 60000));
+      }
+
+      // ═══════════════════════════════════════════════════════════
+      // 4. VALIDACIÓN DE ORDEN (SECUENCIA DE ARRASTRE / FIRST-COME)
       // ═══════════════════════════════════════════════════════════
       let orderViolation = false;
       let orderViolationMsg = '';
 
-      if (schedule.dispatch_order && schedule.dispatch_order > 1 && selectedCheckpoint.order > 1) {
-        // Buscar todos los schedules de la misma ruta con dispatch_order menor 
-        // que aún estén activos/pendientes en el mismo día
+      if (selectedCheckpoint.order > 1) {
+        // Buscar schedules activos de la misma ruta que iniciaron ANTES
+        // Esto define el orden dinámico basado en la llegada a la primera parada
+        const actualStartTimeISO = toLocalISO(actualStartTime);
+
         const { data: previousSchedules } = await supabase
           .from('schedules')
-          .select('id, dispatch_order, unit_id, units(internal_number)')
+          .select('id, start_time, unit_id, units(internal_number)')
           .eq('route_id', schedule.route_id)
-          .in('status', ['active', 'pending'])
-          .lt('dispatch_order', schedule.dispatch_order)
-          .order('dispatch_order', { ascending: true });
+          .eq('status', 'active')
+          .lt('start_time', actualStartTimeISO)
+          .order('start_time', { ascending: true });
 
         if (previousSchedules && previousSchedules.length > 0) {
           // Para cada schedule anterior, verificar si ya pasó por este checkpoint
@@ -159,8 +172,8 @@ function App() {
             if (!prevLogs || prevLogs.length === 0) {
               // ¡La unidad anterior NO ha pasado aún por este checkpoint!
               orderViolation = true;
-              const prevUnitNumber = (prevSched as any).units?.internal_number || `#${prevSched.dispatch_order}`;
-              orderViolationMsg = `⚠️ ADELANTÓ ORDEN: La Unidad ${prevUnitNumber} (orden ${prevSched.dispatch_order}) aún no ha pasado por ${selectedCheckpoint.name}.`;
+              const prevUnitNumber = (prevSched as any).units?.internal_number || 'Desconocida';
+              orderViolationMsg = `⚠️ ADELANTÓ ORDEN: La Unidad ${prevUnitNumber} inició ruta antes y aún no ha pasado por ${selectedCheckpoint.name}.`;
               break; // Basta con detectar la primera violación
             }
           }
@@ -168,25 +181,17 @@ function App() {
       }
 
       // ═══════════════════════════════════════════════════════════
-      // 4. SINCRONIZACIÓN DE INICIO DE VIAJE
+      // 4.1. SINCRONIZACIÓN DE INICIO DE VIAJE (ACTUALIZAR BD)
       // ═══════════════════════════════════════════════════════════
-      let actualStartTime = new Date(schedule.start_time);
-      const now = new Date();
-
-      if (selectedCheckpoint.order === 1) {
-        actualStartTime = now;
+      if (selectedCheckpoint.order === 1 || schedule.status === 'pending') {
         await supabase.from('schedules').update({ 
           status: 'active', 
-          start_time: toLocalISO(now)
-        }).eq('id', schedule.id);
-        console.log("Viaje iniciado en Punto 1. Sincronizando hora de salida.");
-      } else if (schedule.status === 'pending') {
-        // Si escanea un punto intermedio "saltándose" el origen
-        actualStartTime = new Date(now.getTime() - (selectedCheckpoint.minutes_from_start * 60000));
-        await supabase.from('schedules').update({ 
-          status: 'active',
           start_time: toLocalISO(actualStartTime)
         }).eq('id', schedule.id);
+        
+        if (selectedCheckpoint.order === 1) {
+          console.log("Viaje iniciado en Punto 1. Sincronizando hora de salida.");
+        }
       }
 
       // ═══════════════════════════════════════════════════════════

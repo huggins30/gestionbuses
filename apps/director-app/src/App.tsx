@@ -267,7 +267,7 @@ function App() {
                                  ? `🚨 ATRASADA +${l.diff_minutes} min en ${l.checkpoint?.name}` 
                                  : `⚡ ADELANTADA ${l.diff_minutes} min en ${l.checkpoint?.name}`}
                                </p>
-                               {l.order_violation && <p style={{color:'#f59e0b', fontSize:'0.7rem'}}>⚠️ Violación de orden de despacho</p>}
+                               {l.order_violation && <p style={{color:'#f59e0b', fontSize:'0.7rem'}}>⚠️ Violación de secuencia de ruta</p>}
                             </div>
                          </div>
                        )) : <p className="empty-msg">Sin alertas activas</p>}
